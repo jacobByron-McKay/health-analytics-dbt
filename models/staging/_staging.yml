@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_patients
+    description: One clean, typed row per patient; source identifiers and name fields dropped.
+    columns:
+      - name: patient_id
+        description: Primary key (Synthea patient UUID).
+        data_tests: [unique, not_null]
+      - name: gender
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["M", "F"]
+
+  - name: stg_encounters
+    description: One row per clinical encounter, with costs and timestamps cast.
+    columns:
+      - name: encounter_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: patient_id
+        data_tests: [not_null]
+
+  - name: stg_conditions
+    description: One row per recorded condition (diagnosis) per patient/encounter.
+    columns:
+      - name: patient_id
+        data_tests: [not_null]
+
+  - name: stg_medications
+    description: One row per medication order.
+    columns:
+      - name: patient_id
+        data_tests: [not_null]
+
+  - name: stg_observations
+    description: Tall table of clinical observations; VALUE kept as text with a numeric copy.
+    columns:
+      - name: patient_id
+        data_tests: [not_null]

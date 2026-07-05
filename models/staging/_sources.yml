@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: synthea
+    description: >
+      Raw Synthea synthetic-patient records, loaded verbatim from CSV into DuckDB
+      by load_data.py. Everything is text here; casting happens in staging.
+    schema: raw
+    tables:
+      - name: patients
+      - name: encounters
+      - name: conditions
+      - name: medications
+      - name: observations

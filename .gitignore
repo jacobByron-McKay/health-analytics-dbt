@@ -1,0 +1,21 @@
+# dbt
+target/
+dbt_packages/
+logs/
+*.duckdb
+*.duckdb.wal
+
+.venv/
+__pycache__/
+*.pyc
+
+data/
+
+.env
+.DS_Store
+
+# private interview-prep notes (full walkthrough + Q&A) - not for public repo
+INTERVIEW-PREP.md
+
+# dbt-generated local user id
+.user.yml

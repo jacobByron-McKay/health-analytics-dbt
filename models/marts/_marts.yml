@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: dim_patients
+    description: One row per patient with derived age (at the snapshot date), age band and deceased flag.
+    columns:
+      - name: patient_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: age_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["0-17", "18-39", "40-64", "65+"]
+      - name: gender
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["M", "F"]
+
+  - name: fct_encounters
+    description: One row per encounter (fact grain), with duration and cost.
+    columns:
+      - name: encounter_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: patient_id
+        description: Foreign key to dim_patients.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patients')
+                field: patient_id
+
+  - name: patient_summary
+    description: Per-patient rollup of encounters, conditions and medications.
+    columns:
+      - name: patient_id
+        description: Primary key; one row per patient.
+        data_tests: [unique, not_null]
+      - name: n_encounters
+        data_tests: [not_null]
+
+  - name: condition_prevalence
+    description: Share of the cohort that has ever had each condition.
+    columns:
+      - name: condition
+        data_tests: [not_null]
+      - name: prevalence_pct
+        data_tests: [not_null]

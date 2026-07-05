@@ -1,0 +1,19 @@
+name: "health_analytics"
+version: "1.0.0"
+profile: "health_analytics"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+# fixed snapshot date so ages (and everything derived from them) are reproducible
+vars:
+  as_of_date: "2022-01-01"
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  health_analytics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
